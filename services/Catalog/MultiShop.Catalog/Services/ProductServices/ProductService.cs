@@ -1,0 +1,58 @@
+﻿using AutoMapper;
+using MongoDB.Driver;
+using MultiShop.Catalog.Dtos.CategoryDTO;
+using MultiShop.Catalog.Dtos.ProductDTO;
+using MultiShop.Catalog.Entities;
+using MultiShop.Catalog.Settings;
+
+namespace MultiShop.Catalog.Services.ProductServices
+{
+    public class ProductService : IProductService
+    {
+        private readonly IMapper _mapper;
+   
+
+        public  ProductService(IMapper mapper,IDatabaseSettings _databaseSettings )
+        { 
+            var client = new MongoClient(_databaseSettings.ConnectionString);
+            var database = client.GetDatabase(_databaseSettings.DatabaseName);
+            _productColletion = database.GetCollection<Product>(_databaseSettings.ProductCollectionName);
+            _mapper = mapper;
+        }
+
+        private readonly IMongoCollection<Product> _productColletion;
+        public async Task CreateProductAsync(CreateProductDTO createProductDTO)
+        {
+            var values = _mapper.Map<Product>(createProductDTO);
+            await _productColletion.InsertOneAsync(values);
+        }
+
+        public async Task DeleteProductAsync(string id)
+        {
+         await _productColletion.DeleteOneAsync(x => x.ProductID == id);
+        }
+
+        public async Task<List<ResultProductDTO>> GetAllProductAsync()
+        {
+           var values = await _productColletion.Find(product => true).ToListAsync();
+            return _mapper.Map<List<ResultProductDTO>>(values);
+        }
+
+        public async Task<GetByIdProductDTO> GetProductByIdAsync(string id)
+        {
+         var values = await  _productColletion.Find<Product>(x => x.ProductID == id).FirstOrDefaultAsync();
+            
+            return _mapper.Map<GetByIdProductDTO>(values);
+        }
+
+        public async Task UpdateProductAsync(UpdateProductDTO updateProductDTO)
+        {
+           var values = _mapper.Map<Product>(updateProductDTO);
+              await _productColletion.ReplaceOneAsync(x => x.ProductID == updateProductDTO.ProductID, values);
+        }
+
+
+       
+
+    }
+}

@@ -1,0 +1,109 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\AslihanMert\\source\\repos\\MultiShop\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{7F4044BC-8B4C-40CD-B197-5B3BFC1DA302}|Services\\Basket\\MultiShop.Basket\\MultiShop.Basket.csproj|c:\\users\\aslihanmert\\source\\repos\\multishop\\services\\basket\\multishop.basket\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7F4044BC-8B4C-40CD-B197-5B3BFC1DA302}|Services\\Basket\\MultiShop.Basket\\MultiShop.Basket.csproj|solutionrelative:services\\basket\\multishop.basket\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7F4044BC-8B4C-40CD-B197-5B3BFC1DA302}|Services\\Basket\\MultiShop.Basket\\MultiShop.Basket.csproj|c:\\users\\aslihanmert\\source\\repos\\multishop\\services\\basket\\multishop.basket\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{7F4044BC-8B4C-40CD-B197-5B3BFC1DA302}|Services\\Basket\\MultiShop.Basket\\MultiShop.Basket.csproj|solutionrelative:services\\basket\\multishop.basket\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7F4044BC-8B4C-40CD-B197-5B3BFC1DA302}|Services\\Basket\\MultiShop.Basket\\MultiShop.Basket.csproj|c:\\users\\aslihanmert\\source\\repos\\multishop\\services\\basket\\multishop.basket\\settings\\redisservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7F4044BC-8B4C-40CD-B197-5B3BFC1DA302}|Services\\Basket\\MultiShop.Basket\\MultiShop.Basket.csproj|solutionrelative:services\\basket\\multishop.basket\\settings\\redisservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7F4044BC-8B4C-40CD-B197-5B3BFC1DA302}|Services\\Basket\\MultiShop.Basket\\MultiShop.Basket.csproj|c:\\users\\aslihanmert\\source\\repos\\multishop\\services\\basket\\multishop.basket\\controllers\\basketscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7F4044BC-8B4C-40CD-B197-5B3BFC1DA302}|Services\\Basket\\MultiShop.Basket\\MultiShop.Basket.csproj|solutionrelative:services\\basket\\multishop.basket\\controllers\\basketscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7F4044BC-8B4C-40CD-B197-5B3BFC1DA302}|Services\\Basket\\MultiShop.Basket\\MultiShop.Basket.csproj|c:\\users\\aslihanmert\\source\\repos\\multishop\\services\\basket\\multishop.basket\\loginservices\\loginservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7F4044BC-8B4C-40CD-B197-5B3BFC1DA302}|Services\\Basket\\MultiShop.Basket\\MultiShop.Basket.csproj|solutionrelative:services\\basket\\multishop.basket\\loginservices\\loginservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\AslihanMert\\source\\repos\\MultiShop\\services\\Basket\\MultiShop.Basket\\Program.cs",
+              "RelativeDocumentMoniker": "services\\Basket\\MultiShop.Basket\\Program.cs",
+              "ToolTip": "C:\\Users\\AslihanMert\\source\\repos\\MultiShop\\services\\Basket\\MultiShop.Basket\\Program.cs",
+              "RelativeToolTip": "services\\Basket\\MultiShop.Basket\\Program.cs",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAAACMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-01T14:44:12.732Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "RedisService.cs",
+              "DocumentMoniker": "C:\\Users\\AslihanMert\\source\\repos\\MultiShop\\services\\Basket\\MultiShop.Basket\\Settings\\RedisService.cs",
+              "RelativeDocumentMoniker": "services\\Basket\\MultiShop.Basket\\Settings\\RedisService.cs",
+              "ToolTip": "C:\\Users\\AslihanMert\\source\\repos\\MultiShop\\services\\Basket\\MultiShop.Basket\\Settings\\RedisService.cs",
+              "RelativeToolTip": "services\\Basket\\MultiShop.Basket\\Settings\\RedisService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAB8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-01T14:43:01.88Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\AslihanMert\\source\\repos\\MultiShop\\services\\Basket\\MultiShop.Basket\\appsettings.json",
+              "RelativeDocumentMoniker": "services\\Basket\\MultiShop.Basket\\appsettings.json",
+              "ToolTip": "C:\\Users\\AslihanMert\\source\\repos\\MultiShop\\services\\Basket\\MultiShop.Basket\\appsettings.json",
+              "RelativeToolTip": "services\\Basket\\MultiShop.Basket\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-12-01T14:42:41.528Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "LoginService.cs",
+              "DocumentMoniker": "C:\\Users\\AslihanMert\\source\\repos\\MultiShop\\services\\Basket\\MultiShop.Basket\\LoginServices\\LoginService.cs",
+              "RelativeDocumentMoniker": "services\\Basket\\MultiShop.Basket\\LoginServices\\LoginService.cs",
+              "ToolTip": "C:\\Users\\AslihanMert\\source\\repos\\MultiShop\\services\\Basket\\MultiShop.Basket\\LoginServices\\LoginService.cs",
+              "RelativeToolTip": "services\\Basket\\MultiShop.Basket\\LoginServices\\LoginService.cs",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAzwBwAAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-01T13:11:12.71Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "BasketsController.cs",
+              "DocumentMoniker": "C:\\Users\\AslihanMert\\source\\repos\\MultiShop\\services\\Basket\\MultiShop.Basket\\Controllers\\BasketsController.cs",
+              "RelativeDocumentMoniker": "services\\Basket\\MultiShop.Basket\\Controllers\\BasketsController.cs",
+              "ToolTip": "C:\\Users\\AslihanMert\\source\\repos\\MultiShop\\services\\Basket\\MultiShop.Basket\\Controllers\\BasketsController.cs",
+              "RelativeToolTip": "services\\Basket\\MultiShop.Basket\\Controllers\\BasketsController.cs",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAAAB4AAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-01T13:11:03.524Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -38,16 +38,38 @@ namespace MultiShop.Catalog.Services.ProductImageServices
             return _mapper.Map<List<ResultProductImgDTO>>(values);
         }
 
-        public  async Task<GetByIdProductImgDTO> GetProductImgByIdAsync(string id)
+       
+            public async Task <GetByIdProductImgDTO> GetByProductIdProductImageAsync(string productId)
+        {
+            var values = await _productCollection
+                .Find(x => x.ProductID == productId)
+                .FirstOrDefaultAsync();
+
+            return _mapper.Map<GetByIdProductImgDTO>(values);
+        }
+
+        
+
+        public async Task<GetByIdProductImgDTO> GetProductImgByIdAsync(string id)
         {
             var values = await _productCollection.Find<ProductImage>(x => x.ProductImageID == id).FirstOrDefaultAsync();
             return _mapper.Map<GetByIdProductImgDTO>(values);
         }
 
-        public async Task UpdateProductImgAsync(UpdateProductImgDTO updateProductImgDTO)
+        public async Task UpdateProductImgAsync(UpdateProductImgDTO dto)
         {
-            var values = _mapper.Map<ProductImage>(updateProductImgDTO);
-            await _productCollection.FindOneAndReplaceAsync(x => x.ProductImageID == updateProductImgDTO.ProductImageID, values);
+            var filter = Builders<ProductImage>.Filter.Eq(x => x.ProductID, dto.ProductID);
+
+            var update = Builders<ProductImage>.Update
+                .Set(x => x.Image1, dto.Image1)
+                .Set(x => x.Image2, dto.Image2)
+                .Set(x => x.Image3, dto.Image3);
+
+            var result = await _productCollection.UpdateOneAsync(filter, update);
+
+            if (result.MatchedCount == 0)
+                throw new Exception("Bu ürüne ait görsel kaydı bulunamadı");
         }
+
     }
 }

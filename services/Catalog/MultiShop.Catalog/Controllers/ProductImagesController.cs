@@ -27,7 +27,7 @@ namespace MultiShop.Catalog.Controllers
         }
 
 
-        [HttpGet("(id)")]
+        [HttpGet("{id}")]
         public async Task<IActionResult> GetProductImgById(string id)
         {
             var ProductImg = await _ProductImgService.GetProductImgByIdAsync(id);
@@ -64,6 +64,14 @@ namespace MultiShop.Catalog.Controllers
             await _ProductImgService.UpdateProductImgAsync(dto);
             return Ok("ürün resmi başarıyla güncellendi");
         }
+
+        [HttpGet("ProductImagesByProductId/{id}")]
+        public async Task<IActionResult> ProductImagesByProductId(string id)
+        {
+            var productimg = await _ProductImgService.GetByProductIdProductImageAsync(id);
+            return Ok(productimg);
+        }
+
 
     }
 }

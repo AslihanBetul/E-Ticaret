@@ -5,7 +5,7 @@ using MultiShop.Catalog.Services.CategoryServices;
 
 namespace MultiShop.Catalog.Controllers
 {
-    [Authorize]
+    [AllowAnonymous]
     [Route("api/[controller]")]
     [ApiController]
     public class CategoriesController : ControllerBase
@@ -59,7 +59,7 @@ namespace MultiShop.Catalog.Controllers
             return Ok("Kategori başarıyla silindi");
         }
 
-        // PUT: api/categories/{id}
+        // PUT: pi/categories/{id}
         [HttpPut("{id}")]
         public async Task<IActionResult> UpdateCategory(string id,  UpdateCategoryDTO dto)
         {

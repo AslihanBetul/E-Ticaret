@@ -27,7 +27,7 @@ namespace MultiShop.Catalog.Controllers
         }
 
 
-        [HttpGet("(id)")]
+        [HttpGet("{id}")]  // kontrol 
         public async Task<IActionResult> GetProductDetailById(string id)
         {
             var category = await _ProductDetailService.GetProductDetByIdAsync(id);
@@ -65,6 +65,19 @@ namespace MultiShop.Catalog.Controllers
             await _ProductDetailService.UpdateProductDetAsync(dto);
             return Ok("ürün detayı başarıyla güncellendi");
         }
+
+        [HttpGet("GetProductDetailByProductId")]                      // yeni eklenen
+        public async Task<IActionResult> GetProductDetailByProductId(string id)
+        {
+            var category = await _ProductDetailService.GetByProductIdProductDetailAsync(id);
+
+            return Ok(category);
+        }
+
+
+
+
+
 
     }
 }

@@ -1,0 +1,29 @@
+﻿@model List<ResultFeatureDto>
+
+
+<div class="container-fluid pt-5">
+     <div class="row px-xl-5 pb-3">
+
+    @foreach(var item in Model)
+    {
+        
+        <div class="col-lg-3 col-md-6 col-sm-12 pb-1">
+            <div class="d-flex align-items-center bg-light mb-4" style="padding: 30px;">
+                    @if (!string.IsNullOrEmpty(item.Icon) && item.Icon.StartsWith("http"))
+                    {
+                        <img src="@item.Icon"
+                             alt="@item.Title"
+                             style="width:40px;height:40px;object-fit:contain;" />
+                    }
+                    else
+                    {
+                        <i class="@item.Icon fa-2x text-primary"></i>
+                    }
+                <h5 class="font-weight-semi-bold m-0">@item.Title</h5>
+            </div>
+        </div>
+   
+    }
+ 
+</div>
+</div>  

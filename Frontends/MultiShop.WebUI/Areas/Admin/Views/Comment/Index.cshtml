@@ -1,0 +1,77 @@
+﻿@model List<ResultCommentDto>
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Areas/Admin/Views/AdminLayout/Index.cshtml";
+}
+
+
+<section class="content container-fluid">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="chart-box">
+
+
+                <div class="bs-example" data-example-id="bordered-table">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Kullanıcı </th>
+                                <th>Yorum</th>
+                                <th>Tarih</th>
+                                <th>Durum</th>
+                                <th>Sil</th>
+                                <th>Güncelle</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @{
+                                int count = 0;
+                            }
+                            @foreach (var item in Model)
+                            {
+                                count++;
+                                <tr>
+                                    <th scope="row">@count</th>
+                                    <td>@item.NameSurname</td>
+                                    <td>@item.CommentDetail</td>
+                                    <td>@item.CreatedDate.ToShortTimeString()</td>
+                                    <td>@item.Status</td>
+
+
+                                    <td>
+                                        <a asp-area="Admin"
+                                           asp-controller="Comment"
+                                           asp-action="DeleteComment"
+                                           asp-route-id="@item.UserCommentId"
+                                           class="btn btn-danger">
+                                            Sil
+                                        </a>
+
+                                    </td>
+
+                                    <td>
+                                        <a asp-area="Admin"
+                                           asp-controller="Comment"
+                                           asp-action="UpdateComment"
+                                           asp-route-id="@item.UserCommentId"
+                                           class="btn btn-success">
+                                            Güncelle
+                                        </a>
+
+                                    </td>
+                                </tr>
+
+                            }
+                        </tbody>
+
+                    </table>
+                   
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+

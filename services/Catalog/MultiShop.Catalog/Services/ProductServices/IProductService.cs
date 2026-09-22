@@ -9,5 +9,7 @@ namespace MultiShop.Catalog.Services.ProductServices
         Task UpdateProductAsync(UpdateProductDTO updateProductDTO);
         Task DeleteProductAsync(string id);
         Task<GetByIdProductDTO> GetProductByIdAsync(string id);
+        Task<List<ResultProductsWithCategoryDto>> GetProductsWithCategoryAsync();   //ürünleri kategorileri ile birlikte getirir
+        Task<List<ResultProductsWithCategoryDto>> GetProductsWithCategoryByCategoryIdAsync(string CategoryId);
     }
 }

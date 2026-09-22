@@ -39,16 +39,28 @@ namespace MultiShop.Catalog.Services.ProductDetailServices
             return _mapper.Map<List<ResultProductDetDTO>>(values);
         }
 
+        public async Task<GetByIdProductDetDTO> GetByProductIdProductDetailAsync(string id)  // yeni eklenen
+        {
+            var values = await _productCollection.Find<ProductDetail>(x => x.ProductID == id).FirstOrDefaultAsync();
+            return _mapper.Map<GetByIdProductDetDTO>(values);
+        }
+
         public async Task<GetByIdProductDetDTO> GetProductDetByIdAsync(string id)
         {
             var values = await _productCollection.Find<ProductDetail>(x => x.ProductDetailID == id).FirstOrDefaultAsync();
             return _mapper.Map<GetByIdProductDetDTO>(values);
         }
-
-        public async Task UpdateProductDetAsync(UpdateProductDetDTO updateProductDetDTO)
+        public async Task UpdateProductDetAsync(UpdateProductDetDTO dto)
         {
-            var values = _mapper.Map<ProductDetail>(updateProductDetDTO);
-            await _productCollection.FindOneAndReplaceAsync(x => x.ProductDetailID == updateProductDetDTO.ProductDetailID, values);
+            var update = Builders<ProductDetail>.Update
+                .Set(x => x.ProductDesc, dto.ProductDesc)
+                .Set(x => x.ProductInfo, dto.ProductInfo);
+
+            var result = await _productCollection.UpdateOneAsync(
+                x => x.ProductDetailID == dto.ProductDetailID,
+                update
+            );
         }
+
     }
 }

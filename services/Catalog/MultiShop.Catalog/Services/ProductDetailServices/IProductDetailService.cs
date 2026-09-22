@@ -11,5 +11,6 @@ namespace MultiShop.Catalog.Services.ProductDetDetailServices
         Task UpdateProductDetAsync(UpdateProductDetDTO updateProductDetDTO);
         Task DeleteProductDetAsync(string id);
         Task<GetByIdProductDetDTO> GetProductDetByIdAsync(string id);
+        Task<GetByIdProductDetDTO> GetByProductIdProductDetailAsync(string id);
     }
 }

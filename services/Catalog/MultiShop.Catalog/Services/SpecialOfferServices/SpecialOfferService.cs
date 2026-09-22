@@ -1,0 +1,53 @@
+﻿using AutoMapper;
+using MongoDB.Driver;
+using MultiShop.Catalog.Dtos.CategoryDTO;
+using MultiShop.Catalog.Dtos.SpecialOfferDtos;
+using MultiShop.Catalog.Entities;
+using MultiShop.Catalog.Settings;
+
+namespace MultiShop.Catalog.Services.SpecialOfferServices
+{
+    public class SpecialOfferService : ISpecialOfferService
+    {
+
+
+        private readonly IMongoCollection<SpecialOffer> _specialOfferCollection;
+        private readonly IMapper _mapper;
+
+        public SpecialOfferService(IMapper mapper, IDatabaseSettings _databaseSettings)
+        {
+            var client = new MongoClient(_databaseSettings.ConnectionString);
+            var database = client.GetDatabase(_databaseSettings.DatabaseName);
+            _specialOfferCollection = database.GetCollection<SpecialOffer>(_databaseSettings.SpecialOfferCollectionName);
+            _mapper = mapper;
+        }
+        public async Task CreateSpecialOfferAsync(CreateSpecialOfferDto createSpecialOfferDTO)
+        {
+            var value = _mapper.Map<SpecialOffer>(createSpecialOfferDTO);
+            await _specialOfferCollection.InsertOneAsync(value);
+        }
+
+        public async Task DeleteSpecialOfferAsync(string id)
+        {
+            await _specialOfferCollection.DeleteOneAsync(x => x.SpecialOfferId == id);
+        }
+
+        public  async Task<List<ResultSpecialOfferDto>> GetAllSpecialOfferAsync()
+        {
+            var values = await _specialOfferCollection.Find(specialOffer => true).ToListAsync();
+            return _mapper.Map<List<ResultSpecialOfferDto>>(values);
+        }
+
+        public  async Task<GetByIdSpecialOfferDto> GetSpecialOfferByIdAsync(string id)
+        {
+            var values = await _specialOfferCollection.Find<SpecialOffer>(x => x.SpecialOfferId == id).FirstOrDefaultAsync();
+            return _mapper.Map<GetByIdSpecialOfferDto>(values);
+        }
+
+        public async Task UpdateSpecialOfferAsync(UpdateSpecialOfferDto updateSpecialOfferDTO)
+        {
+            var values = _mapper.Map<SpecialOffer>(updateSpecialOfferDTO);
+            await _specialOfferCollection.FindOneAndReplaceAsync(x => x.SpecialOfferId == updateSpecialOfferDTO.SpecialOfferId, values);
+        }
+    }
+}

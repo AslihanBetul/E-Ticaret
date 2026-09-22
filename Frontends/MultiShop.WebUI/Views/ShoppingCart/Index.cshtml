@@ -1,0 +1,30 @@
+﻿@{
+    ViewData["Title"] = "Sepet";
+    Layout = "~/Views/UILayout/_UILayout.cshtml";
+}
+
+<!-- Breadcrumb Başlangıç -->
+<div class="container-fluid">
+    <div class="row px-xl-5">
+        <div class="col-12">
+            <nav class="breadcrumb bg-light mb-30">
+                <a class="breadcrumb-item text-dark" href="#">Ana Sayfa</a>
+                <a class="breadcrumb-item text-dark" href="#">Mağaza</a>
+                <span class="breadcrumb-item active">Alışveriş Sepeti</span>
+            </nav>
+        </div>
+    </div>
+</div>
+<!-- Breadcrumb Bitiş -->
+<!-- Sepet Başlangıç -->
+<div class="container-fluid">
+    <div class="row px-xl-5">
+
+        @await Component.InvokeAsync("_ShoppingCartProductListComponentPartial")
+        @await Component.InvokeAsync("_ShoppingCartDiscountCouponComponentPartial")
+    
+
+      
+    </div>
+</div>
+<!-- Sepet Bitiş -->

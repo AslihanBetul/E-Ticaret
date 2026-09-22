@@ -6,7 +6,8 @@ using MultiShop.Catalog.Services.ProductServices;
 
 namespace MultiShop.Catalog.Controllers
 {
-    [Authorize]
+
+    [AllowAnonymous]
     [Route("api/[controller]")]
     [ApiController]
     public class ProductsController : ControllerBase
@@ -27,7 +28,7 @@ namespace MultiShop.Catalog.Controllers
         }
 
 
-        [HttpGet("(id)")]
+        [HttpGet("{id}")]
         public async Task<IActionResult> GetProductById(string id)
         {
             var category = await _productService.GetProductByIdAsync(id);
@@ -43,7 +44,7 @@ namespace MultiShop.Catalog.Controllers
 
         }
 
-        [HttpDelete]
+        [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteProduct(string id)
         {
             await _productService.DeleteProductAsync(id);
@@ -60,35 +61,36 @@ namespace MultiShop.Catalog.Controllers
             if (category == null)
                 return NotFound("ürün bulunamadı");
 
-            dto.CategoryID = id;
+            dto.ProductID = id;
             await _productService.UpdateProductAsync(dto);
             return Ok("ürün başarıyla güncellendi");
 
         }
+        [HttpGet("ProductListWithCategory")]
+        public async Task<IActionResult> ProductListWithCategory()
+        {
+            var products = await _productService.GetProductsWithCategoryAsync();
+            return Ok(products);
+        }
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+        [HttpGet("ProductListWithCategoryByCategoryId")]
+        public async Task<IActionResult> ProductListWithCategoryByCategoryId(string id)
+        {
+            var products = await _productService.GetProductsWithCategoryByCategoryIdAsync(id);
+            return Ok(products);
+        }
 
     }
 }
+
+
+
+
+
+
+
+
+
+
+

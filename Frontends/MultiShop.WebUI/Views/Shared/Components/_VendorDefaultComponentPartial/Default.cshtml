@@ -1,0 +1,27 @@
+﻿
+@model List<ResultBrandDto>
+<style>
+
+    .vendor-carousel .bg-light img {
+        height: 100px;
+        width: 100%;
+        object-fit: contain; 
+    }
+</style>
+<div class="container-fluid py-5">
+    <div class="row px-xl-5">
+        <div class="col">
+            <div class="owl-carousel vendor-carousel">
+@foreach(var item in Model)
+{
+
+                    <div class="bg-light p-4">
+                        <img src="@item.ImageUrl" alt="">
+                    </div>
+
+}
+
+            </div>
+        </div>
+    </div>
+</div>
